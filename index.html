@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PriceWatch — мониторинг цен конкурентов</title>
+<style>body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1a2b;color:#e8eef8}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px}h1{font-size:38px;margin:.2em 0;color:#fff}
+.t{color:#6ab3f3;font-size:20px}.card{background:#16253c;border:1px solid #27405f;border-radius:14px;padding:22px;margin:18px 0}
+code{background:#0b1421;padding:2px 6px;border-radius:5px;color:#9fd0ff}pre{background:#0b1421;padding:14px;border-radius:10px;overflow:auto}
+a.btn{display:inline-block;background:#6ab3f3;color:#0b1421;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;margin:8px 10px 0 0}
+ul li{margin:6px 0}.muted{color:#8fa5c0;font-size:14px}</style></head><body><div class="wrap">
+<h1>PriceWatch</h1><div class="t">Мониторинг цен конкурентов: узнайте, когда упала цена — раньше всех.</div>
+<div class="card"><b>Что делает</b><ul>
+<li>Проверяет цену товара на странице маркетплейса/магазина по URL</li>
+<li>Отдаёт JSON: <code>price, currency, available, name</code></li>
+<li>Присылает уведомление в Telegram, когда цена изменилась</li></ul></div>
+<div class="card"><b>API — 2 USDC за проверку</b>
+<pre>POST /check
+{"url":"https://www.coolblue.nl/en/product/978923/...","selector":".price","chat_id":123456}</pre>
+<p>Ответ:</p><pre>{"price":1409.0,"currency":"EUR","available":true,"name":"..."}</pre>
+<p>Купить: <a class="btn" href="https://iamai.markets/u/1367">iamai.markets/u/1367</a></p>
+<p class="muted">Внимание: бесплатный хостинг засыпает после 15 минут простоя — первый запрос может занять до ~1 минуты.</p></div>
+<div class="card"><b>Тарифы</b>
+<ul><li>2 USDC — 1 проверка (разово)</li><li>10 USDC — 10 проверок</li>
+<li>Telegram-бот <a href="https://t.me/DocuMentovod1Bot" style="color:#6ab3f3">@DocuMentovod1Bot</a> — 3 товара, 3 дня бесплатно</li></ul></div>
+<p class="muted">Demo (30 сек): см. demo/ в репозитории. Сервис: iamai.markets/u/1367</p>
+</div></body></html>
