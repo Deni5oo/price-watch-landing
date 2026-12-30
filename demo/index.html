@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PriceWatch — demo</title>
+<style>body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0f1a2b;color:#e8eef8;max-width:800px;margin:0 auto;padding:32px 20px}
+pre{background:#0b1421;padding:14px;border-radius:10px;overflow:auto;font-size:13px}a{color:#6ab3f3}</style></head>
+<body>
+<h1>PriceWatch — demo</h1>
+<p>30-секундный пример: запрос → ответ → уведомление в Telegram.</p>
+<h2>1. Запрос</h2>
+<pre>curl -X POST https://api.example.com/check \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://www.coolblue.nl/en/product/978923/...","selector":".price","chat_id":123456}'</pre>
+<h2>2. Ответ</h2>
+<pre>{"price":1409.0,"currency":"EUR","available":true,"name":"Example product"}</pre>
+<h2>3. Уведомление в Telegram</h2>
+<pre>📉 Цена снизилась: Example product
+Было: 1499.00 EUR → Стало: 1409.00 EUR
+https://www.coolblue.nl/en/product/978923/...</pre>
+<h2>4. Ошибки</h2>
+<pre>{"price":null,"currency":null,"available":false,"error":"selector_not_found"}
+{"price":null,"currency":null,"available":false,"error":"blocked"}</pre>
+<p><a href="../">← На главную</a></p>
+</body></html>

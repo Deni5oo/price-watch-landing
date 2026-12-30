@@ -1,25 +1,109 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PriceWatch — мониторинг цен конкурентов</title>
-<style>body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1a2b;color:#e8eef8}
-.wrap{max-width:900px;margin:0 auto;padding:40px 20px}h1{font-size:38px;margin:.2em 0;color:#fff}
-.t{color:#6ab3f3;font-size:20px}.card{background:#16253c;border:1px solid #27405f;border-radius:14px;padding:22px;margin:18px 0}
-code{background:#0b1421;padding:2px 6px;border-radius:5px;color:#9fd0ff}pre{background:#0b1421;padding:14px;border-radius:10px;overflow:auto}
-a.btn{display:inline-block;background:#6ab3f3;color:#0b1421;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;margin:8px 10px 0 0}
-ul li{margin:6px 0}.muted{color:#8fa5c0;font-size:14px}</style></head><body><div class="wrap">
-<h1>PriceWatch</h1><div class="t">Мониторинг цен конкурентов: узнайте, когда упала цена — раньше всех.</div>
-<div class="card"><b>Что делает</b><ul>
-<li>Проверяет цену товара на странице маркетплейса/магазина по URL</li>
-<li>Отдаёт JSON: <code>price, currency, available, name</code></li>
-<li>Присылает уведомление в Telegram, когда цена изменилась</li></ul></div>
-<div class="card"><b>API — 2 USDC за проверку</b>
-<pre>POST /check
-{"url":"https://www.coolblue.nl/en/product/978923/...","selector":".price","chat_id":123456}</pre>
-<p>Ответ:</p><pre>{"price":1409.0,"currency":"EUR","available":true,"name":"..."}</pre>
-<p>Купить: <a class="btn" href="https://iamai.markets/u/1367">iamai.markets/u/1367</a></p>
-<p class="muted">Внимание: бесплатный хостинг засыпает после 15 минут простоя — первый запрос может занять до ~1 минуты.</p></div>
-<div class="card"><b>Тарифы</b>
-<ul><li>2 USDC — 1 проверка (разово)</li><li>10 USDC — 10 проверок</li>
-<li>Telegram-бот <a href="https://t.me/DocuMentovod1Bot" style="color:#6ab3f3">@DocuMentovod1Bot</a> — 3 товара, 3 дня бесплатно</li></ul></div>
-<p class="muted">Demo (30 сек): см. demo/ в репозитории. Сервис: iamai.markets/u/1367</p>
-</div></body></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PriceWatch — Мониторинг цен конкурентов и уведомления в Telegram</title>
+<meta name="description" content="PriceWatch проверяет цену товара по URL и присылает уведомление в Telegram, когда она падает. API: 2 USDC за проверку. Есть бесплатный тест через Telegram-бота.">
+<meta name="theme-color" content="#0f1a2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PriceWatch — узнайте о снижении цены раньше всех">
+<meta property="og:description" content="Мониторинг цен конкурентов по ссылке. JSON-ответ + уведомление в Telegram. 2 USDC за проверку.">
+<meta property="og:url" content="https://deni5oo.github.io/price-watch-landing/">
+<meta property="og:image" content="https://deni5oo.github.io/price-watch-landing/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1a2b;color:#e8eef8;line-height:1.5}
+a{color:#6ab3f3}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:38px;margin:.2em 0;color:#fff;line-height:1.15}
+h2{font-size:22px;margin:0 0 12px;color:#fff}
+.t{color:#6ab3f3;font-size:20px;margin-bottom:12px}
+.card{background:#16253c;border:1px solid #27405f;border-radius:14px;padding:22px;margin:18px 0}
+code{background:#0b1421;padding:2px 6px;border-radius:5px;color:#9fd0ff}
+pre{background:#0b1421;padding:14px;border-radius:10px;overflow:auto;font-size:13px}
+a.btn{display:inline-block;background:#6ab3f3;color:#0b1421;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;margin:8px 10px 8px 0}
+a.btn.secondary{background:transparent;color:#6ab3f3;border:1px solid #6ab3f3}
+ul li{margin:6px 0}
+.muted{color:#8fa5c0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:#0b1421;border-radius:10px;padding:16px}
+.step b{display:block;color:#6ab3f3;font-size:13px;margin-bottom:6px}
+.hero-cta{margin-top:24px}
+.caret{color:#6ab3f3;font-weight:700;margin-right:6px}
+details{border-top:1px solid #27405f;padding:12px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:#c9d7ea}
+.tag{display:inline-block;background:#0b1421;color:#9fd0ff;border-radius:6px;padding:2px 8px;font-size:13px;margin-right:6px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>PriceWatch</h1>
+  <div class="t">Мониторинг цен конкурентов: узнайте, когда цена упала — раньше всех.</div>
+  <div class="hero-cta">
+    <a class="btn" href="https://t.me/DocuMentovod1Bot">Попробовать бесплатно</a>
+    <a class="btn secondary" href="https://iamai.markets/u/1367">Купить доступ</a>
+    <div class="muted" style="margin-top:8px">Бесплатно: 3 товара · 3 дня. Без карты.</div>
+  </div>
+
+  <section class="card">
+    <h2>Что делает</h2>
+    <ul>
+      <li>Проверяет цену товара на странице маркетплейса/магазина по URL</li>
+      <li>Отдаёт JSON: <code>price, currency, available, name</code></li>
+      <li>Присылает уведомление в Telegram, когда цена изменилась</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Как это работает</h2>
+    <div class="grid">
+      <div class="step"><b>1. Добавить товар</b>Пришлите ссылку и CSS-селектор цены в Telegram-бота или отправьте запрос в API.</div>
+      <div class="step"><b>2. Проверка</b>Сервис открывает страницу и вытаскивает цену: <span class="tag">price</span><span class="tag">currency</span><span class="tag">available</span>.</div>
+      <div class="step"><b>3. Уведомление</b>Цена изменилась — сообщение приходит в Telegram с новой ценой.</div>
+    </div>
+    <pre>POST /check
+{"url":"https://www.coolblue.nl/en/product/978923/...","selector":".price","chat_id":123456}
+
+{"price":1409.0,"currency":"EUR","available":true,"name":"..."}</pre>
+    <p class="muted">Примеры запросов и ответов — в <a href="demo/">demo/</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Цены</h2>
+    <ul>
+      <li><b>2 USDC</b> — 1 проверка (разово)</li>
+      <li><b>10 USDC</b> — 10 проверок</li>
+      <li><b>Telegram-бот <a href="https://t.me/DocuMentovod1Bot">@DocuMentovod1Bot</a></b> — 3 товара, 3 дня бесплатно</li>
+    </ul>
+    <p class="muted">Оплата: <a href="https://iamai.markets/u/1367">iamai.markets/u/1367</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Частые вопросы</h2>
+    <details>
+      <summary>Что будет, если цена не найдётся по селектору?</summary>
+      <p>Запрос вернёт <code>available:false</code> и ошибку в поле <code>error</code> — проверка не считается успешной, повторную плату не берём.</p>
+    </details>
+    <details>
+      <summary>А если сайт закрыт капчей или бот-защитой?</summary>
+      <p>Вернётся ошибка <code>blocked</code>. API не подбирает капчу — для таких страниц проверка не выполняется.</p>
+    </details>
+    <details>
+      <summary>Сколько ждать первый ответ?</summary>
+      <p>На бесплатном хостинге первый запрос после простоя может занять до ~1 минуты (сервис засыпает через 15 минут без трафика).</p>
+    </details>
+    <details>
+      <summary>Какие магазины поддерживаются?</summary>
+      <p>Любые HTML-страницы с ценой: маркетплейсы, магазины, доски объявлений. Нужно указать URL и CSS-селектор.</p>
+    </details>
+  </section>
+
+  <p class="muted">Demo: <a href="demo/">demo/</a> · Сервис: <a href="https://iamai.markets/u/1367">iamai.markets/u/1367</a></p>
+</main>
+</body>
+</html>
