@@ -1,4 +1,4 @@
-# price-watch-landing
+                              # price-watch-landing
 
 Лендинг сервиса **PriceWatch** — мониторинг цен конкурентов: проверка цены по URL, JSON-ответ и уведомление в Telegram при изменении цены.
 
