@@ -25,10 +25,13 @@ POST /check
 
 ## Ссылки
 
-- Telegram-бот (3 товара / 3 дня бесплатно): https://t.me/DocuMentovod1Bot
+- Telegram-бот (5 товаров / 7 дней бесплатно): https://t.me/DocuMentovod1Bot
 - Оплата: https://iamai.markets/u/1367
 
 ## Цены
 
-- 2 USDC — 1 проверка
-- 10 USDC — 10 проверок
+- Free — 5 товаров, 7 дней (через Telegram-бота)
+- Starter — 5 USDC: 10 проверок (0.50 USDC/проверка)
+- Pro — 15 USDC: 50 проверок (0.30 USDC/проверка)
+- Business — 40 USDC: 200 проверок (0.20 USDC/проверка) + приоритетная очередь
+- API, разовая проверка — 2 USDC
